@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import './Testimonials.css';
 
@@ -32,8 +32,18 @@ const testimonials = [
 const Testimonials = () => {
   const [active, setActive] = useState(0);
 
+  // Auto rotate every 5 seconds, resets timer on user interaction
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActive((a) => (a + 1) % testimonials.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [active]);
+
   const prev = () => setActive((a) => (a - 1 + testimonials.length) % testimonials.length);
   const next = () => setActive((a) => (a + 1) % testimonials.length);
+
+  const current = testimonials[active];
 
   return (
     <section className="section testimonials">
@@ -53,62 +63,45 @@ const Testimonials = () => {
         </motion.div>
 
         <div className="testimonials__carousel">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active}
-              className="testimonials__grid"
-              initial={{ opacity: 0, x: 60 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -60 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            >
-              {testimonials.map((t, i) => (
-                <motion.div
-                  key={t.name}
-                  className={`testimonial-card${i === active ? ' testimonial-card--active' : ''}`}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.5 }}
-                  whileHover={{ y: -6 }}
-                >
+          <div className="testimonials__slide-window">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active}
+                className="testimonials__slide"
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -50 }}
+                transition={{ duration: 0.35, ease: 'easeInOut' }}
+              >
+                <div className="testimonial-card testimonial-card--active">
+                  <div className="testimonial-quote-icon">“</div>
+                  <div className="testimonial-card__highlight" style={{ borderColor: current.color }} />
+                  
                   {/* Stars */}
                   <div className="testimonial-card__stars">
-                    {Array.from({ length: t.rating }).map((_, s) => (
-                      <motion.span
-                        key={s}
-                        initial={{ opacity: 0, scale: 0 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.3 + s * 0.05 }}
-                      >
-                        ⭐
-                      </motion.span>
+                    {Array.from({ length: current.rating }).map((_, s) => (
+                      <span key={s}>⭐</span>
                     ))}
                   </div>
 
-                  <p className="testimonial-card__quote">{t.quote}</p>
+                  <p className="testimonial-card__quote">{current.quote}</p>
 
                   <div className="testimonial-card__author">
                     <div
                       className="testimonial-card__avatar"
-                      style={{ background: `linear-gradient(135deg, ${t.color}, #6c47ff)` }}
+                      style={{ background: `linear-gradient(135deg, ${current.color}, #6c47ff)` }}
                     >
-                      {t.avatar}
+                      {current.avatar}
                     </div>
                     <div>
-                      <div className="testimonial-card__name">{t.name}</div>
-                      <div className="testimonial-card__role">{t.role}</div>
+                      <div className="testimonial-card__name">{current.name}</div>
+                      <div className="testimonial-card__role">{current.role}</div>
                     </div>
                   </div>
-
-                  {i === active && (
-                    <div className="testimonial-card__highlight" style={{ borderColor: t.color }} />
-                  )}
-                </motion.div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
           {/* Controls */}
           <div className="testimonials__controls">
