@@ -945,28 +945,6 @@ const Auth = ({ initialMode, onClose }: AuthProps) => {
         </div>
       </div>
 
-      {/* BOTTOM COMPLIANCE BAR */}
-      <div className="auth-compliance-bar">
-        <div className="auth-compliance-item">
-          <ShieldCheck size={14} className="auth-comp-icon" />
-          <span>Secured with enterprise-grade encryption</span>
-        </div>
-        <div className="auth-compliance-divider" />
-        <div className="auth-compliance-item">
-          <ShieldAlert size={14} className="auth-comp-icon" />
-          <span>SOC 2 Compliant</span>
-        </div>
-        <div className="auth-compliance-divider" />
-        <div className="auth-compliance-item">
-          <Lock size={14} className="auth-comp-icon" />
-          <span>GDPR Ready</span>
-        </div>
-        <div className="auth-compliance-divider" />
-        <div className="auth-compliance-item">
-          <ShieldCheck size={14} className="auth-comp-icon" />
-          <span>99.9% Uptime</span>
-        </div>
-      </div>
     </motion.div>
   );
 };
