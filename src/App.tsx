@@ -11,18 +11,21 @@ import CTA from './components/CTA';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
 import Auth from './components/Auth';
+import Dashboard from './components/Dashboard';
 import './App.css';
 
 const pageVariants = {
   initial: { opacity: 0 },
   animate: {
     opacity: 1,
-    transition: { duration: 0.4, ease: 'easeOut' },
+    transition: { duration: 0.4, ease: 'easeOut' as const },
   },
 };
 
 function App() {
   const [showAuth, setShowAuth] = useState<'login' | 'signup' | null>(null);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userData, setUserData] = useState({ name: 'Aakash Patel', company: 'AkaVertex AI' });
 
   useEffect(() => {
     document.documentElement.style.scrollBehavior = 'smooth';
@@ -47,13 +50,27 @@ function App() {
     return () => document.removeEventListener('click', handleAnchorClick);
   }, []);
 
+  const handleAuthSuccess = (name: string, company: string) => {
+    setUserData({ name, company });
+    setIsLoggedIn(true);
+    setShowAuth(null);
+  };
+
   return (
     <AnimatePresence mode="wait">
-      {showAuth ? (
+      {isLoggedIn ? (
+        <Dashboard 
+          key="dashboard-view"
+          onLogout={() => setIsLoggedIn(false)}
+          userName={userData.name}
+          userCompany={userData.company}
+        />
+      ) : showAuth ? (
         <Auth 
           key="auth-view"
           initialMode={showAuth} 
           onClose={() => setShowAuth(null)} 
+          onSuccess={handleAuthSuccess}
         />
       ) : (
         <motion.div
@@ -83,3 +100,4 @@ function App() {
 }
 
 export default App;
+

@@ -30,9 +30,10 @@ import './Auth.css';
 interface AuthProps {
   initialMode: 'login' | 'signup';
   onClose: () => void;
+  onSuccess: (name: string, company: string) => void;
 }
 
-const Auth = ({ initialMode, onClose }: AuthProps) => {
+const Auth = ({ initialMode, onClose, onSuccess }: AuthProps) => {
   const [mode, setMode] = useState<'login' | 'signup' | 'kyc' | 'kyc_success'>(initialMode);
   
   // Auth states
@@ -75,8 +76,7 @@ const Auth = ({ initialMode, onClose }: AuthProps) => {
       setMode('kyc');
     } else {
       // Login flow
-      alert(`Logging in with ${email}`);
-      onClose();
+      onSuccess(name || 'Aakash Patel', company || 'AkaVertex AI');
     }
   };
 
@@ -766,7 +766,7 @@ const Auth = ({ initialMode, onClose }: AuthProps) => {
                     We've started auditing your documents. In the meantime, you've been granted read-only developer dashboard access to start exploring the system.
                   </p>
 
-                  <button onClick={onClose} className="auth-btn-submit success-go">
+                  <button onClick={() => onSuccess(name || 'Aakash Patel', company || 'AkaVertex AI')} className="auth-btn-submit success-go">
                     <span>Enter Dashboard Preview</span>
                     <ArrowRight size={16} />
                   </button>
