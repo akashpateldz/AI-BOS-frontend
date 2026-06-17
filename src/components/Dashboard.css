@@ -1509,6 +1509,19 @@
 /* ==========================================================================
    RESPONSIVE LAYOUT
    ========================================================================== */
+/* Sidebar mobile backdrop overlay style */
+.db-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 450;
+  transition: opacity 0.3s ease;
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT
+   ========================================================================== */
 @media (max-width: 1400px) {
   .db-right-panel {
     display: none; /* Hide right panel on screens below 1400px for breathing room */
@@ -1530,24 +1543,67 @@
 
 @media (max-width: 768px) {
   .db-sidebar-aside {
-    position: absolute;
+    position: fixed;
     height: 100vh;
     left: 0;
     top: 0;
+    z-index: 500;
+    width: 260px !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
+  
   .db-sidebar-aside.closed {
     transform: translateX(-260px);
+    width: 260px !important; /* Prevent collapsing during translation */
   }
+
   .db-stats-cards-row {
     grid-template-columns: 1fr;
   }
+
   .quick-access-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
   .db-role-tester {
     display: none; /* Hide role tester on mobile screen sizes */
   }
+
   .db-header {
     padding: 0 1rem;
+  }
+
+  .settings-grid-fields {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .ai-chat-tab-card {
+    padding: 1rem !important;
+    height: calc(100vh - 100px);
+  }
+
+  .chat-message {
+    max-width: 95%;
+  }
+}
+
+@media (max-width: 480px) {
+  .quick-access-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .db-greeting-banner h1 {
+    font-size: 1.5rem;
+  }
+
+  .db-greeting-banner p {
+    font-size: 0.8125rem;
+  }
+
+  .db-search-bar input {
+    width: 120px;
   }
 }

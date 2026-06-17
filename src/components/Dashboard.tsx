@@ -90,6 +90,23 @@ const Dashboard = ({ onLogout, userRole = 'Admin', userName = 'Aakash Patel', us
   const [activeTab, setActiveTab] = useState<string>('dashboard');
   const [role, setRole] = useState<'Admin' | 'Manager' | 'Staff'>(userRole);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Auto handle sidebar open/closed on mobile screens
+  useEffect(() => {
+    const handleResize = () => {
+      const mobile = window.innerWidth <= 768;
+      setIsMobile(mobile);
+      if (mobile) {
+        setSidebarOpen(false);
+      } else {
+        setSidebarOpen(true);
+      }
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Modals
   const [showAddCustomer, setShowAddCustomer] = useState(false);
@@ -267,6 +284,11 @@ const Dashboard = ({ onLogout, userRole = 'Admin', userName = 'Aakash Patel', us
 
   return (
     <div className="db-layout">
+      {/* Sidebar mobile backdrop */}
+      {sidebarOpen && isMobile && (
+        <div className="db-sidebar-backdrop" onClick={() => setSidebarOpen(false)} />
+      )}
+      
       {/* ==========================================================
          SIDEBAR PANEL
          ========================================================== */}
@@ -289,7 +311,10 @@ const Dashboard = ({ onLogout, userRole = 'Admin', userName = 'Aakash Patel', us
             return (
               <button
                 key={item.id}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => {
+                  setActiveTab(item.id);
+                  if (isMobile) setSidebarOpen(false);
+                }}
                 className={`db-sidebar-item ${activeTab === item.id ? 'active' : ''}`}
               >
                 <Icon size={18} />
