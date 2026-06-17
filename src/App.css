@@ -1,0 +1,8 @@
+.app {
+  background: var(--bg-page);
+  min-height: 100vh;
+}
+
+.main-content {
+  position: relative;
+}

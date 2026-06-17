@@ -1,0 +1,125 @@
+.cta-section {
+  position: relative;
+  z-index: 1;
+  background: var(--bg-page);
+}
+
+.cta-banner {
+  position: relative;
+  background: var(--gradient-cta);
+  border-radius: 28px;
+  padding: 4.5rem 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+.cta-banner__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.cta-banner__blob--1 {
+  width: 300px;
+  height: 300px;
+  background: rgba(14, 165, 233, 0.25);
+  top: -100px;
+  right: 150px;
+  animation: float-gentle 10s ease-in-out infinite;
+}
+
+.cta-banner__blob--2 {
+  width: 200px;
+  height: 200px;
+  background: rgba(245, 158, 11, 0.15);
+  bottom: -80px;
+  left: 100px;
+  animation: float-gentle 8s ease-in-out infinite reverse;
+}
+
+.cta-banner__gear {
+  position: absolute;
+  top: -30px;
+  left: -20px;
+  font-size: 6rem;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.cta-banner__content {
+  flex: 1;
+  z-index: 1;
+}
+
+.cta-banner__title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 900;
+  color: white;
+  margin-bottom: 0.75rem;
+}
+
+.cta-banner__subtitle {
+  font-size: 1.0625rem;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 520px;
+}
+
+.cta-banner__actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.cta-banner__btn-primary {
+  background: white;
+  color: var(--color-primary-dark);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.cta-banner__btn-primary:hover {
+  background: #f8fafc;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.cta-banner__btn-outline {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: white;
+}
+
+.cta-banner__btn-outline:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+}
+
+.cta-banner__scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  animation: scan-line-light 6s linear infinite;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .cta-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+
+  .cta-banner__actions {
+    justify-content: center;
+  }
+}
