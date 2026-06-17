@@ -62,11 +62,29 @@ const Footer = () => {
             <div key={category} className="footer__col">
               <h4 className="footer__col-title">{category}</h4>
               <ul className="footer__links">
-                {links.map((link) => (
-                  <li key={link}>
-                    <a href="#" className="footer__link">{link}</a>
-                  </li>
-                ))}
+                {links.map((link) => {
+                  const hrefMap: { [key: string]: string } = {
+                    'Features': '#features',
+                    'Pricing': '#pricing',
+                    'By Industry': '#solutions',
+                    'By Department': '#solutions',
+                    'Use Cases': '#solutions',
+                    'Customer Stories': '#solutions',
+                    'Blog': '#resources',
+                    'Help Center': '#resources',
+                    'Documentation': '#resources',
+                    'Webinars': '#resources',
+                    'About Us': '#company',
+                    'Careers': '#company',
+                    'Contact Us': '#company',
+                    'Partners': '#company'
+                  };
+                  return (
+                    <li key={link}>
+                      <a href={hrefMap[link] || '#'} className="footer__link">{link}</a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

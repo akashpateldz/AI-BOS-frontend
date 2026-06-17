@@ -1,5 +1,4 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import './Testimonials.css';
 
 const testimonials = [
@@ -30,20 +29,8 @@ const testimonials = [
 ];
 
 const Testimonials = () => {
-  const [active, setActive] = useState(0);
-
-  // Auto rotate every 5 seconds, resets timer on user interaction
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActive((a) => (a + 1) % testimonials.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [active]);
-
-  const prev = () => setActive((a) => (a - 1 + testimonials.length) % testimonials.length);
-  const next = () => setActive((a) => (a + 1) % testimonials.length);
-
-  const current = testimonials[active];
+  // Quadruple to ensure seamless infinite scroll wrap on all screen widths
+  const repeated = [...testimonials, ...testimonials, ...testimonials, ...testimonials];
 
   return (
     <section className="section testimonials">
@@ -61,63 +48,40 @@ const Testimonials = () => {
             <span className="gradient-text">Like Yours</span>
           </h2>
         </motion.div>
+      </div>
 
-        <div className="testimonials__carousel">
-          <div className="testimonials__slide-window">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active}
-                className="testimonials__slide"
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
-                transition={{ duration: 0.35, ease: 'easeInOut' }}
-              >
-                <div className="testimonial-card testimonial-card--active">
-                  <div className="testimonial-quote-icon">“</div>
-                  <div className="testimonial-card__highlight" style={{ borderColor: current.color }} />
-                  
-                  {/* Stars */}
-                  <div className="testimonial-card__stars">
-                    {Array.from({ length: current.rating }).map((_, s) => (
-                      <span key={s}>⭐</span>
-                    ))}
-                  </div>
+      <div className="testimonials__track-wrapper">
+        <div className="testimonials__fade-left" />
+        <div className="testimonials__fade-right" />
+        <div className="testimonials__track">
+          {repeated.map((t, i) => (
+            <div key={i} className="testimonial-card">
+              <div className="testimonial-quote-icon">“</div>
+              <div className="testimonial-card__highlight" style={{ borderColor: t.color }} />
+              
+              {/* Stars */}
+              <div className="testimonial-card__stars">
+                {Array.from({ length: t.rating }).map((_, s) => (
+                  <span key={s}>⭐</span>
+                ))}
+              </div>
 
-                  <p className="testimonial-card__quote">{current.quote}</p>
+              <p className="testimonial-card__quote">{t.quote}</p>
 
-                  <div className="testimonial-card__author">
-                    <div
-                      className="testimonial-card__avatar"
-                      style={{ background: `linear-gradient(135deg, ${current.color}, #6c47ff)` }}
-                    >
-                      {current.avatar}
-                    </div>
-                    <div>
-                      <div className="testimonial-card__name">{current.name}</div>
-                      <div className="testimonial-card__role">{current.role}</div>
-                    </div>
-                  </div>
+              <div className="testimonial-card__author">
+                <div
+                  className="testimonial-card__avatar"
+                  style={{ background: `linear-gradient(135deg, ${t.color}, #6c47ff)` }}
+                >
+                  {t.avatar}
                 </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Controls */}
-          <div className="testimonials__controls">
-            <button className="testimonials__btn" onClick={prev} aria-label="Previous">←</button>
-            <div className="testimonials__dots">
-              {testimonials.map((_, i) => (
-                <button
-                  key={i}
-                  className={`testimonials__dot${i === active ? ' active' : ''}`}
-                  onClick={() => setActive(i)}
-                  aria-label={`Go to slide ${i + 1}`}
-                />
-              ))}
+                <div>
+                  <div className="testimonial-card__name">{t.name}</div>
+                  <div className="testimonial-card__role">{t.role}</div>
+                </div>
+              </div>
             </div>
-            <button className="testimonials__btn" onClick={next} aria-label="Next">→</button>
-          </div>
+          ))}
         </div>
       </div>
     </section>
